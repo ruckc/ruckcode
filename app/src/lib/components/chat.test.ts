@@ -27,14 +27,15 @@ describe('ToolCard', () => {
     expect(screen.queryByLabelText('Output')).toBeNull();
     await fireEvent.click(screen.getByRole('button', { name: /Run tests/ }));
     expect(screen.getByText('src/a.rs:4')).toBeInTheDocument();
-    const out = screen.getByLabelText('Output');
+    const out = screen.getByText('Output').parentElement?.nextElementSibling as HTMLElement;
     expect(out.textContent).toContain('line 11');
     expect(out.textContent).not.toContain('line 12');
     await fireEvent.click(screen.getByRole('button', { name: /Show all \(18 more lines\)/ }));
     expect(out.textContent).toContain('line 29');
-    expect(screen.queryByLabelText('Input')).toBeNull();
+    expect(screen.queryByText('Input')).toBeNull();
     await fireEvent.click(screen.getByRole('button', { name: 'Show input' }));
-    expect(screen.getByLabelText('Input').textContent).toContain('"command": "cargo test"');
+    const input = screen.getByText('Input').parentElement?.nextElementSibling as HTMLElement;
+    expect(input.textContent).toContain('"command": "cargo test"');
   });
 
   it('shows running and failed calls open, with status text', () => {
